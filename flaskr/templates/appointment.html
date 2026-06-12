@@ -1,0 +1,118 @@
+{% extends 'index.html' %}
+
+{% block title %}
+<head>
+  <title>MTS solutions</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/main.css') }}" />
+  <style>
+    .filter-form {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      margin: 20px 0;
+    }
+    .filter-form label {
+      font-weight: bold;
+    }
+    table {
+      width: 90%;
+      margin: 0 auto;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    thead {
+      background: #004d00;
+      color: #fff;
+    }
+    th, td {
+      padding: 12px 15px;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
+    tr:hover {
+      background: #f9f9f9;
+    }
+    .btn {
+      padding: 6px 12px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .btn-approve {
+      background: #007bff;
+      color: #fff;
+    }
+    .btn-approve:hover {
+      background: #0056b3;
+    }
+    .btn-delete {
+      background: #dc3545;
+      color: #fff;
+    }
+    .btn-delete:hover {
+      background: #a71d2a;
+    }
+    h2 {
+      text-align: center;
+      margin: 20px 0;
+      color: #333;
+    }
+  </style>
+</head>
+{% endblock %}
+
+{% block cuerpo %}
+<h2>List of interviews</h2>
+
+<!-- Formulario de filtro por fechas -->
+<form action="{{ url_for('appointment') }}" method="get" class="filter-form">
+  <label for="fecha_inicio">Desde:</label>
+  <input type="date" id="fecha_inicio" name="fecha_inicio" value="{{ request.args.get('fecha_inicio','') }}">
+  
+  <label for="fecha_fin">Hasta:</label>
+  <input type="date" id="fecha_fin" name="fecha_fin" value="{{ request.args.get('fecha_fin','') }}">
+  
+  <button type="submit" class="btn btn-approve">Filtrar</button>
+</form>
+
+<table>
+  <thead>
+    <tr>
+      <th>Fecha</th>
+      <th>Hora</th>
+      <th>Motivo</th>
+      <th>Estado</th>
+      <th>Acción</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for cita in citas %}
+    <tr>
+      <td>{{ cita['fecha'] }}</td>
+      <td>{{ cita['hora'] }}</td>
+      <td>{{ cita['nombre'] }}</td>
+      <td>{{ cita['estado'] }}</td>
+      <td>
+        <!-- Botón para aprobar -->
+        <form action="{{ url_for('approve', cita_id=cita['id']) }}" method="post" style="display:inline;">
+          <button type="submit" class="btn btn-approve">Aprobar</button>
+        </form>
+        <!-- Botón para eliminar -->
+        <form action="/delete/{{ cita['id'] }}" method="post" style="display:inline;">
+          <button type="submit" class="btn btn-delete">Eliminar</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+
+{% block footer %}
+{% endblock %}

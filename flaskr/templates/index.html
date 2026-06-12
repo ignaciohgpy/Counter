@@ -1,0 +1,314 @@
+<!DOCTYPE HTML>
+<!--
+	Miniport by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+
+<html>
+{% block title %}
+	<head>
+		<title>MTS solutions</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+		<link rel="stylesheet" href="{{ url_for('static', filename='assets/css/main.css') }}" />
+	</head>
+	
+	<body class="is-preload">
+
+		
+
+{% endblock %}
+{% block nav %}
+<style>
+#nav .nav-container {
+  display: flex;
+  justify-content: space-between; /* distribuye los elementos */
+  align-items: center;            /* centra verticalmente */
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#nav .nav-container li {
+  margin: 0 15px;
+}
+
+.logo {
+  margin-right: auto; /* empuja el logo a la izquierda */
+}
+
+#nav .nav-container li:last-child {
+  margin-right: 0;
+}
+
+</style>
+
+
+<nav id="nav">
+  <ul class="nav-container">
+    <li class="logo">
+      <a href="#home">
+        <img src="" style="height:40px;">
+      </a>
+    </li>
+
+    <li><a href="#top">Top</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#contact">Contact</a></li>
+
+    {% if session.get('usuario_id') %}
+      <li><a href="{{ url_for('appointment') }}">Schedule an appointment</a></li>
+      <li>Welcome {{ session['usuario_nombre'] }}</li>
+      <li><a href="{{ url_for('logout') }}">Logout</a></li>
+    {% else %}
+      <li><a href="{{ url_for('login') }}">Login</a></li>
+      <li><a href="{{ url_for('registro') }}">Register</a></li>
+    {% endif %}
+  </ul>
+</nav>
+
+
+{% endblock %}
+
+
+
+
+{% block cuerpo %}
+
+		<!-- Home -->
+			<article id="top" class="wrapper style1">
+				<div class="container">
+					<div class="row">
+						<div class="col-4 col-5-large col-12-medium">
+							<span class="image fit"><img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="" /></span>
+						</div>
+						<div class="col-8 col-7-large col-12-medium">
+							<header>
+								<h1>Hi. I'm <strong style="color:darkgreen">MTS Solutions</strong>.</h1>
+							</header>
+							<p>We are <strong style="color:darkgreen">MTS  Solutions</strong>, an accounting firm in Jamaica committed to providing financial advice, tax updates, and filing services such as GCT and audits, with transparency and dedication to your business growth.</p>
+							<a href="#work" class="button large scrolly">Learn about what I do</a>
+						</div>
+					</div>
+				</div>
+			</article>
+
+		<!-- Work -->
+			<article id="work" class="wrapper style2">
+				<div class="container">
+					<header>
+						<h2>Here's all the stuff I do.</h2>
+						<p>Discover all the accounting solutions we provide.</p>
+					</header>
+					<style>
+					.row.aln-center {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch; /* Hace que todas las columnas tengan la misma altura */
+}
+
+.row.aln-center > div {
+  display: flex;
+}
+
+.row.aln-center .box {
+  flex: 1; /* Hace que cada sección se expanda y ocupe toda la altura disponible */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Opcional: distribuye contenido dentro de la caja */
+}
+</style>
+					<div class="row aln-center">
+						<div class="col-4 col-6-medium col-12-small">
+							<section class="box style1">
+								<span class="icon featured fa fa-credit-card"></span>
+								<h3>Payroll Management</h3>
+								<p style="text-align: justify">We will handle monthly salary calculations using Jamaica’s established payroll systems for statutory deductions, while also managing the generation of required accounting entries in QuickBooks, ensuring accurate filing, comprehensive reporting, and compliance with applicable financial and regulatory obligations</p>
+							</section>
+						</div>
+						<div class="col-4 col-6-medium col-12-small">
+							<section class="box style1">
+								<span class="icon solid featured fa-file-invoice-dollar"></span>
+								<h3>Tax Compliance</h3>
+								<p style="text-align: justify">Our team will manage the monthly preparation and filing of GCT, S01, and the annual S02 filing, ensuring full compliance with GCT, PAYE, NHT, NIS, HEART, and Education Tax obligations, while maintaining accurate records, timely submissions, strict adherence to all statutory requirements, and proactive regulatory monitoring.</p>
+							</section>
+						</div>
+						<div class="col-4 col-6-medium col-12-small">
+							<section class="box style1">
+								<span class="icon solid featured fa-chart-line"></span>
+								<h3>Financial Reporting</h3>
+								<p style="text-align: justify">We will establish reporting periods for General Ledgers, Balance Sheets, and Income Statements. We will also define closing and validation criteria to ensure the consistency of financial reports. In addition, we will set periodic review schedules to guarantee compliance with internal and external accounting policies  
+
+</p>
+							</section>
+						</div>
+						<div class="col-4 col-6-medium col-12-small">
+							<section class="box style1">
+								<span class="icon solid featured fa-clipboard-list "></span>
+								<h3>Financial analysis</h3>
+								<p style="text-align: justify">"Our financial analysis services help businesses transform raw data into actionable insights. Covering profitability, cash flow, forecasting, and investment evaluation, we deliver the tools and expertise needed to make informed decisions, strengthen financial performance, and drive sustainable growth through strategic planning and resource optimization.</p>
+							</section>
+						</div>
+						<div class="col-4 col-6-medium col-12-small">
+							<section class="box style1">
+								<span class="icon solid featured fa-database"></span>
+								<h3>Software & Migration</h3>
+								<p style="text-align: justify">"We are fully equipped to work with QuickBooks Online and can efficiently manage the initial setup and seamless data migration from your existing QuickBooks Desktop backup, ensuring accuracy, reliability, and continuity, while providing ongoing support to optimize financial processes and strengthen overall business performance.</p>
+							</section>
+						</div>
+						<div class="col-4 col-6-medium col-12-small">
+							<section class="box style1">
+								<span class="icon solid featured fa-user-tie"></span>
+								<h3>Consulting services</h3>
+								<p style="text-align: justify">Our consulting services provide tailored support in tax planning, financial management, and regulatory compliance, helping businesses make smarter decisions and achieve sustainable growth. With expert guidance, we assist clients in optimizing resources, reducing risks, and streamlining operations, while acting as trusted advisors who ensure long-term profitability and stability.</p>
+							</section>
+						</div>
+					</div>
+					
+					<footer>
+						<p>Discover how we’ve partnered with clients to deliver impactful results.</p>
+						<a href="#portfolio" class="button large scrolly">See some of my recent work</a>
+					</footer>
+				</div>
+			</article>
+
+		<!-- Portfolio -->
+			<article id="portfolio" class="wrapper style3">
+				<div class="container">
+					<header>
+						<h2>Here’s some stuff I made recently.</h2>
+						<p>Proin odio consequat  sapien vestibulum consequat lorem dolore feugiat.</p>
+					</header>
+					<div class="row">
+						<div class="col-4 col-6-medium col-12-small">
+							<article class="box style2">
+								<a href="#" class="image featured"><img src="{{ url_for('static', filename='images/pic01.jpg') }}" alt="" /></a>
+								<h3><a href="#">Magna feugiat</a></h3>
+								<p>Ornare nulla proin odio consequat.</p>
+							</article>
+						</div>
+						<div class="col-4 col-6-medium col-12-small">
+							<article class="box style2">
+								<a href="#" class="image featured"><img src="{{ url_for('static', filename='images/pic02.jpg') }}" alt="" /></a>
+								<h3><a href="#">Veroeros primis</a></h3>
+								<p>Ornare nulla proin odio consequat.</p>
+							</article>
+						</div>
+						<div class="col-4 col-6-medium col-12-small">
+							<article class="box style2">
+								<a href="#" class="image featured"><img src="{{ url_for('static', filename='images/pic03.jpg') }}" alt="" /></a>
+								<h3><a href="#">Lorem ipsum</a></h3>
+								<p>Ornare nulla proin odio consequat.</p>
+							</article>
+						</div>
+						<div class="col-4 col-6-medium col-12-small">
+							<article class="box style2">
+								<a href="#" class="image featured"><img src="{{ url_for('static', filename='images/pic04.jpg') }}" alt="" /></a>
+								<h3><a href="#">Tempus dolore</a></h3>
+								<p>Ornare nulla proin odio consequat.</p>
+							</article>
+						</div>
+						<div class="col-4 col-6-medium col-12-small">
+							<article class="box style2">
+								<a href="#" class="image featured"><img src="{{ url_for('static', filename='images/pic05.jpg') }}" alt="" /></a>
+								<h3><a href="#">Feugiat aliquam</a></h3>
+								<p>Ornare nulla proin odio consequat.</p>
+							</article>
+						</div>
+						<div class="col-4 col-6-medium col-12-small">
+							<article class="box style2">
+								<a href="#" class="image featured"><img src="{{ url_for('static', filename='images/pic06.jpg') }}" alt="" /></a>
+								<h3><a href="#">Sed amet ornare</a></h3>
+								<p>Ornare nulla proin odio consequat.</p>
+							</article>
+						</div>
+					</div>
+					{% endblock  %}
+					{% block footer  %}
+					<footer>
+						<p>Lorem ipsum dolor sit sapien vestibulum ipsum primis?</p>
+						<a href="#contact" class="button large scrolly">Get in touch with me</a>
+					</footer>
+					{% endblock  %}
+				</div>
+			</article>
+
+		<!-- Contact -->
+			<article id="contact" class="wrapper style4">
+				<div class="container medium">
+					<header>
+						<h2>Entrust us with your message.</h2>
+						<p>We handle every inquiry with care and confidentiality.</p>
+					</header>
+					<div class="row">
+						<div class="col-12">
+							<form method="post" action="#">
+								<div class="row">
+									<div class="col-6 col-12-small">
+										<input type="text" name="name" id="name" placeholder="Name" />
+									</div>
+									<div class="col-6 col-12-small">
+										<input type="text" name="email" id="email" placeholder="Email" />
+									</div>
+									<div class="col-12">
+										<input type="text" name="subject" id="subject" placeholder="Subject" />
+									</div>
+									<div class="col-12">
+										<textarea name="message" id="message" placeholder="Message"></textarea>
+									</div>
+									<div class="col-12">
+										<ul class="actions">
+											<li><input type="submit" value="Send Message" /></li>
+											<li><input type="reset" value="Clear Form" class="alt" /></li>
+										</ul>
+									</div>
+								</div>
+							</form>
+						</div>
+						<div class="col-12">
+							<hr />
+							<h3>Find me on ...</h3>
+							<ul class="social">
+								<li><a href="#" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
+								<li><a href="#" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
+								<li><a href="#" class="icon brands fa-dribbble"><span class="label">Dribbble</span></a></li>
+								<li><a href="https://www.linkedin.com/in/sashana-walker-6a50b2104" class="icon brands fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
+								<li><a href="#" class="icon brands fa-tumblr"><span class="label">Tumblr</span></a></li>
+								<li><a href="#" class="icon brands fa-google-plus"><span class="label">Google+</span></a></li>
+								<li><a href="#" class="icon brands fa-github"><span class="label">Github</span></a></li>
+								<!--
+								<li><a href="#" class="icon solid fa-rss"><span>RSS</span></a></li>
+								<li><a href="#" class="icon brands fa-instagram"><span>Instagram</span></a></li>
+								<li><a href="#" class="icon brands fa-foursquare"><span>Foursquare</span></a></li>
+								<li><a href="#" class="icon brands fa-skype"><span>Skype</span></a></li>
+								<li><a href="#" class="icon brands fa-soundcloud"><span>Soundcloud</span></a></li>
+								<li><a href="#" class="icon brands fa-youtube"><span>YouTube</span></a></li>
+								<li><a href="#" class="icon brands fa-blogger"><span>Blogger</span></a></li>
+								<li><a href="#" class="icon brands fa-flickr"><span>Flickr</span></a></li>
+								<li><a href="#" class="icon brands fa-vimeo"><span>Vimeo</span></a></li>
+								-->
+							</ul>
+							<hr />
+						</div>
+					</div>
+					<footer>
+						<ul id="copyright">
+							<li>&copy; Untitled. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+						</ul>
+					</footer>
+				</div>
+			</article>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.scrolly.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+	</body>
+</html>

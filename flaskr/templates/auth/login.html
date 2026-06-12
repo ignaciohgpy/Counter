@@ -1,0 +1,57 @@
+{% extends 'index.html' %}
+
+<h1>{% block title %}<head>
+		<title>MTS solutions</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="{{ url_for('static', filename='assets/css/main.css') }}" />
+	</head></h1>
+
+{% endblock %}
+
+ 
+
+
+ 
+
+{% block cuerpo %}
+  <style>
+    .form-box {
+      max-width: 400px;
+      margin: 50px auto; /* centra el formulario */
+      padding: 20px;
+      border: 1px solid #ddd; /* marco */
+      border-radius: 8px;
+      background: #f9f9f9;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .form-box h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .form-box input[type="submit"] {
+      margin-top: 10px; /* separación del botón respecto al input */
+    }
+  </style>
+
+  <div class="form-box">
+    <h2>Login</h2>
+    <form action="/loginF" method="post">
+      <label for="username">email</label>
+      <input type="text" name="email" id="email" required>
+
+      <label for="password">Password</label>
+      <input type="password" name="password" id="password" required>
+      
+      <!-- Botón con estilo del CSS global -->
+      <input type="submit" value="Login" class="button">
+    </form>
+  </div>
+{% endblock %}
+
+{% block footer  %}
+{% endblock %}
+
