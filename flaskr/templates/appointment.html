@@ -17,8 +17,16 @@
     .filter-form label {
       font-weight: bold;
     }
+
+    /* Contenedor responsive para la tabla */
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+
     table {
-      width: 90%;
+      width: 100%;
+      min-width: 600px;
       margin: 0 auto;
       border-collapse: collapse;
       background: #fff;
@@ -63,32 +71,58 @@
       margin: 20px 0;
       color: #333;
     }
+
+    /* Responsive tabla estilo tarjetas */
+    @media (max-width: 600px) {
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+      thead {
+        display: none;
+      }
+      tr {
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 10px;
+      }
+      td {
+        text-align: left;
+        padding: 8px;
+        border: none;
+        position: relative;
+      }
+      td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        display: block;
+        margin-bottom: 5px;
+        color: #004d00;
+      }
+    }
   </style>
 </head>
 {% endblock %}
+
 {% block nav %}
 <style>
 /* Barra de navegación */
 #nav {
-  background-color: #8BC34A; /* color corporativo */
-  border-bottom: 1px solid #689F38; /* tono más oscuro para contraste */
+  background-color: #8BC34A;
+  border-bottom: 1px solid #689F38;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   width: 100%;
-  height: 60px; /* altura fija */
+  height: 60px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 20px;
   box-sizing: border-box;
 }
-
-/* Logo */
 .logo img {
   height: 40px;
   vertical-align: middle;
 }
-
-/* Contenedor de links */
 #nav .nav-container {
   display: flex;
   align-items: center;
@@ -96,46 +130,38 @@
   margin: 0;
   padding: 0;
 }
-
 #nav .nav-container li {
   margin: 0 10px;
 }
-
 #nav .nav-container a {
   text-decoration: none;
-  color: #fff; /* texto blanco para contraste */
+  color: #fff;
   font-weight: 500;
   transition: color 0.3s ease;
-  line-height: 60px; /* alinea con la altura del nav */
+  line-height: 60px;
 }
-
 #nav .nav-container a:hover {
-  color: #ffeb3b; /* amarillo para hover */
+  color: #ffeb3b;
 }
-
-/* Botón hamburguesa */
 .menu-toggle {
   display: none;
   font-size: 1.8rem;
   cursor: pointer;
-  color: #fff; /* blanco para contraste */
+  color: #fff;
 }
-
-/* Responsive */
+/* Responsive nav */
 @media (max-width: 768px) {
   #nav {
     flex-direction: column;
     align-items: flex-start;
     height: auto;
   }
-
   .menu-toggle {
     display: block;
     position: absolute;
     right: 20px;
     top: 15px;
   }
-
   #nav .nav-container {
     flex-direction: column;
     align-items: flex-start;
@@ -150,18 +176,15 @@
     opacity: 0;
     transform: translateY(-10px);
   }
-
   #nav .nav-container.active {
     display: flex;
     opacity: 1;
     transform: translateY(0);
     transition: opacity 0.3s ease, transform 0.3s ease;
   }
-
   #nav .nav-container li {
     margin: 10px 0;
   }
-
   #nav .nav-container a {
     line-height: normal;
   }
@@ -174,15 +197,15 @@
       <img src="" alt="Logo">
     </a>
   </div>
-
   <div class="menu-toggle" onclick="toggleMenu()">☰</div>
-
   <ul class="nav-container" id="menu">
-   
     <li><a href="#contact">Contact</a></li>
-
     {% if session.get('usuario_id') %}
-      <li><a href="{{ url_for('appointment') }}">Schedule</a></li>
+      {% if session.get('usuario_roll') == 'administrador' %}
+        <li><a href="{{ url_for('appointment') }}">Schedule</a></li>
+      {% else %}
+        <li><a href="{{ url_for('appointmentUser') }}">Schedule</a></li>
+      {% endif %}
       <li><span style="color:#fff;">Welcome, {{ session['usuario_nombre'] }}</span></li>
       <li><a href="{{ url_for('logout') }}">Logout</a></li>
     {% else %}
@@ -202,48 +225,45 @@ function toggleMenu() {
 {% block cuerpo %}
 <h2>List of interviews</h2>
 
-<!-- Formulario de filtro por fechas -->
 <form action="{{ url_for('appointment') }}" method="get" class="filter-form">
   <label for="fecha_inicio">Desde:</label>
   <input type="date" id="fecha_inicio" name="fecha_inicio" value="{{ request.args.get('fecha_inicio','') }}">
-  
   <label for="fecha_fin">Hasta:</label>
   <input type="date" id="fecha_fin" name="fecha_fin" value="{{ request.args.get('fecha_fin','') }}">
-  
   <button type="submit" class="btn btn-approve">Filtrar</button>
 </form>
 
-<table>
-  <thead>
-    <tr>
-      <th>Fecha</th>
-      <th>Hora</th>
-      <th>Motivo</th>
-      <th>Estado</th>
-      <th>Acción</th>
-    </tr>
-  </thead>
-  <tbody>
-    {% for cita in citas %}
-    <tr>
-      <td>{{ cita['fecha'] }}</td>
-      <td>{{ cita['hora'] }}</td>
-      <td>{{ cita['nombre'] }}</td>
-      <td>{{ cita['estado'] }}</td>
-      <td>
-        <!-- Botón para aprobar -->
-        <form action="{{ url_for('approve', cita_id=cita['id']) }}" method="post" style="display:inline;">
-          <button type="submit" class="btn btn-approve">Aprobar</button>
-        </form>
-        <!-- Botón para eliminar -->
-        <form action="/delete/{{ cita['id'] }}" method="post" style="display:inline;">
-          <button type="submit" class="btn btn-delete">Eliminar</button>
-        </form>
-      </td>
-    </tr>
-    {% endfor %}
-  </tbody>
-</table>
+<div class="table-responsive">
+  <table>
+    <thead>
+      <tr>
+        <th>Fecha</th>
+        <th>Hora</th>
+        <th>Motivo</th>
+        <th>Estado</th>
+        <th>Acción</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for cita in citas %}
+      <tr>
+        <td data-label="Fecha">{{ cita['fecha'] }}</td>
+        <td data-label="Hora">{{ cita['hora'] }}</td>
+        <td data-label="Motivo">{{ cita['nombre'] }}</td>
+        <td data-label="Estado">{{ cita['estado'] }}</td>
+        <td data-label="Acción">
+          <form action="{{ url_for('approve', cita_id=cita['id']) }}" method="post" style="display:inline;">
+            <button type="submit" class="btn btn-approve">Aprobar</button>
+          </form>
+          <form action="/delete/{{ cita['id'] }}" method="post" style="display:inline;">
+            <button type="submit" class="btn btn-delete">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
 {% endblock %}
 
 {% block footer %}
