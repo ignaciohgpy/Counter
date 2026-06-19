@@ -1,0 +1,120 @@
+{% extends 'index.html' %}
+
+{% block title %}
+<head>
+  <title>Agendar Cita</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/main.css') }}" />
+  <!-- Flatpickr -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <style>
+    .appointment-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 80vh;
+    }
+    .appointment-box {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+      max-width: 400px;
+      width: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .appointment-box h2 {
+      margin-bottom: 20px;
+      color: #2e7d32;
+    }
+    .appointment-box input {
+      width: 100%;
+      padding: 12px;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-bottom: 20px;
+    }
+    .appointment-box button {
+      width: 100%;
+      padding: 12px;
+      background: #2e7d32;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .appointment-box button:hover {
+      background: #1b5e20;
+    }
+  </style>
+</head>
+{% endblock %}
+
+{% block cuerpo %}
+<div class="appointment-container">
+  <div class="appointment-box">
+    <h2>Agendar una cita</h2>
+    <form id="citaForm">
+      <input type="text" id="fechaHora" name="fechaHora" placeholder="Selecciona fecha y hora..." required>
+      <button type="submit">Agendar</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  // Inicializar Flatpickr con intervalos de 15 minutos
+  const fp = flatpickr("#fechaHora", {
+    enableTime: true,
+    dateFormat: "Y-m-d H:i",
+    minDate: "today",
+    time_24hr: true,
+    minuteIncrement: 15,
+    onDayCreate: async function(dObj, dStr, fp, dayElem) {
+      // Aquí podrías marcar días completos ocupados si lo deseas
+    },
+    onChange: async function(selectedDates, dateStr, instance) {
+      if (!dateStr) return;
+      const [fecha] = dateStr.split(" ");
+      // Consultar horas ocupadas para esa fecha
+      const resp = await fetch(`/api/horas_ocupadas/${fecha}`);
+      const ocupadas = await resp.json();
+
+      // Deshabilitar horas ocupadas dinámicamente
+      instance.set({
+        disable: ocupadas.map(hora => {
+          return function(date) {
+            const h = date.toTimeString().slice(0,5);
+            return h === hora;
+          };
+        })
+      });
+    }
+  });
+
+  // Enviar cita
+  document.getElementById("citaForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+    const valor = document.getElementById("fechaHora").value;
+    const [fecha, hora] = valor.split(" ");
+
+    const resp = await fetch("/api/citas", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ fecha, hora, motivo: 1 })
+    });
+
+    const data = await resp.json();
+    alert(data.mensaje || data.error);
+  });
+</script>
+{% endblock %}
+
+{% block footer %}
+{% endblock %}
+

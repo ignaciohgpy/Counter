@@ -13,6 +13,8 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 		<link rel="stylesheet" href="{{ url_for('static', filename='assets/css/main.css') }}" />
+	<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/main.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/main.min.js"></script>
 	</head>
 	
 	<body class="is-preload">
@@ -138,7 +140,11 @@
     <li><a href="#contact">Contact</a></li>
 
     {% if session.get('usuario_id') %}
-      <li><a href="{{ url_for('appointment') }}">Schedule</a></li>
+      {% if session.get('usuario_roll') == 'Admin' %}
+        <li><a href="{{ url_for('appointment') }}">Schedule</a></li>
+      {% else %}
+        <li><a href="{{ url_for('appointmentUser') }}">Schedule</a></li>
+      {% endif %}
       <li><span style="color:#fff;">Welcome, {{ session['usuario_nombre'] }}</span></li>
       <li><a href="{{ url_for('logout') }}">Logout</a></li>
     {% else %}
@@ -147,6 +153,7 @@
     {% endif %}
   </ul>
 </nav>
+
 
 <script>
 function toggleMenu() {
@@ -263,7 +270,7 @@ function toggleMenu() {
 				<div class="container">
 					<header>
 						<h2>Here’s some stuff I made recently.</h2>
-						<p>Proin odio consequat  sapien vestibulum consequat lorem dolore feugiat.</p>
+						<p>Each project reflects our commitment to accuracy, transparency, and helping businesses make sound financial decisions.</p>
 					</header>
 					<div class="row">
 						<div class="col-4 col-6-medium col-12-small">

@@ -82,7 +82,9 @@ def create_app(test_config=None):
         db.execute("UPDATE citas SET estado = 'aprobado' WHERE id = ?", (cita_id,))
         db.commit()
         return redirect(url_for('appointment'))
-
+    @app.route('/appointmentUser')
+    def appointmentUser():
+        return render_template("appointmentUser.html")
     @app.route('/api/citas', methods=['GET', 'POST'])
     def api_citas():
         db = get_db()
@@ -184,9 +186,8 @@ def create_app(test_config=None):
 
         # Buscar usuario por email
         cursor.execute("SELECT * FROM usuarios WHERE email = ?", (email,))
-        
         usuario = cursor.fetchone()
-        print(usuario)
+
         if usuario is None:
             return "Usuario no encontrado", 400
 
@@ -195,9 +196,12 @@ def create_app(test_config=None):
             session["usuario_id"] = usuario["id"]
             session["usuario_nombre"] = usuario["nombre"]
             session["usuario_correo"] = usuario["email"]
+            session["usuario_roll"] = usuario["roll"]   # Guardamos el rol
+
             return redirect(url_for('index'))
         else:
             return "Contraseña incorrecta", 400
+
     @app.route('/logout')
     def logout():
         session.clear()
