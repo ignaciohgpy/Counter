@@ -22,46 +22,124 @@
 {% endblock %}
 {% block nav %}
 <style>
+/* Barra de navegación */
+#nav {
+  background-color: #8BC34A; /* color corporativo */
+  border-bottom: 1px solid #689F38; /* tono más oscuro para contraste */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  width: 100%;
+  height: 60px; /* altura fija */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+/* Logo */
+.logo img {
+  height: 40px;
+  vertical-align: middle;
+}
+
+/* Contenedor de links */
 #nav .nav-container {
   display: flex;
-  justify-content: space-between; /* distribuye los elementos */
-  align-items: center;            /* centra verticalmente */
+  align-items: center;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
 #nav .nav-container li {
-  margin: 0 15px;
+  margin: 0 10px;
 }
 
-.logo {
-  margin-right: auto; /* empuja el logo a la izquierda */
+#nav .nav-container a {
+  text-decoration: none;
+  color: #fff; /* texto blanco para contraste */
+  font-weight: 500;
+  transition: color 0.3s ease;
+  line-height: 60px; /* alinea con la altura del nav */
 }
 
-#nav .nav-container li:last-child {
-  margin-right: 0;
+#nav .nav-container a:hover {
+  color: #ffeb3b; /* amarillo para hover */
 }
 
+/* Botón hamburguesa */
+.menu-toggle {
+  display: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: #fff; /* blanco para contraste */
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  #nav {
+    flex-direction: column;
+    align-items: flex-start;
+    height: auto;
+  }
+
+  .menu-toggle {
+    display: block;
+    position: absolute;
+    right: 20px;
+    top: 15px;
+  }
+
+  #nav .nav-container {
+    flex-direction: column;
+    align-items: flex-start;
+    background: #0078d7;
+    position: absolute;
+    top: 60px;
+    right: 0;
+    width: 220px;
+    padding: 1rem;
+    border: 1px solid #005a9e;
+    display: none;
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  #nav .nav-container.active {
+    display: flex;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  #nav .nav-container li {
+    margin: 10px 0;
+  }
+
+  #nav .nav-container a {
+    line-height: normal;
+  }
+}
 </style>
 
-
 <nav id="nav">
-  <ul class="nav-container">
-    <li class="logo">
-      <a href="#home">
-        <img src="" style="height:40px;">
-      </a>
-    </li>
+  <div class="logo">
+    <a href="#home">
+      <img src="" alt="Logo">
+    </a>
+  </div>
 
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+  <ul class="nav-container" id="menu">
     <li><a href="#top">Top</a></li>
     <li><a href="#work">Work</a></li>
     <li><a href="#portfolio">Portfolio</a></li>
     <li><a href="#contact">Contact</a></li>
 
     {% if session.get('usuario_id') %}
-      <li><a href="{{ url_for('appointment') }}">Schedule an appointment</a></li>
-      <li>Welcome {{ session['usuario_nombre'] }}</li>
+      <li><a href="{{ url_for('appointment') }}">Schedule</a></li>
+      <li><span style="color:#fff;">Welcome, {{ session['usuario_nombre'] }}</span></li>
       <li><a href="{{ url_for('logout') }}">Logout</a></li>
     {% else %}
       <li><a href="{{ url_for('login') }}">Login</a></li>
@@ -70,8 +148,13 @@
   </ul>
 </nav>
 
-
+<script>
+function toggleMenu() {
+  document.getElementById("menu").classList.toggle("active");
+}
+</script>
 {% endblock %}
+
 
 
 
